@@ -1,0 +1,1574 @@
+@charset "UTF-8";
+
+/*******************************************************************
+ * Gruvbox Light for FreshRSS
+ *
+ * Palette: https://github.com/morhetz/gruvbox (light variant)
+ * Semantic mapping mirrors the light mode on brad.quest, which uses
+ * faded accents (yellow/orange/blue/aqua) against a cream background
+ * for comfortable daytime reading.
+ *
+ * Semantic role mapping:
+ *   bg0_hard  -> brightest background (sidebar, boxes)
+ *   bg0       -> main cream background
+ *   bg0_soft  -> dropdown background
+ *   bg1       -> hover background
+ *   bg2/bg3   -> borders and dividers
+ *   fg1       -> default text (near-black)
+ *   fg4       -> muted / secondary text
+ *   blue (f.) -> links (classic light-gruvbox link color)
+ *   orange(f.)-> highlight / focus / active
+ *******************************************************************/
+
+:root {
+	/* ---- Fonts ---- */
+	--sans-font: Inter, "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--mono-font: "JetBrains Mono", "Fira Code", "IBM Plex Mono", "Roboto Mono", Menlo, Monaco, Consolas, monospace;
+
+	/* ---- Gruvbox Light palette ----
+	   In light mode the background ramp goes bright→darker, and the
+	   foreground ramp goes darkest→lightest. We keep the same variable
+	   names as gruvbox-dark so the rest of the file is identical. */
+
+	/* Backgrounds (brightest to darkest UI element) */
+	--gb-bg0-hard: #f9f5d7;
+	--gb-bg0:      #fbf1c7;
+	--gb-bg0-soft: #f2e5bc;
+	--gb-bg1:      #ebdbb2;
+	--gb-bg2:      #d5c4a1;
+	--gb-bg3:      #bdae93;
+	--gb-bg4:      #a89984;
+
+	/* Foregrounds (darkest to lightest — opposite of dark theme) */
+	--gb-fg0: #282828;
+	--gb-fg1: #3c3836;
+	--gb-fg2: #504945;
+	--gb-fg3: #665c54;
+	--gb-fg4: #7c6f64;
+	--gb-gray: #928374;
+
+	/* Accent colors — faded variants read best on a light background */
+	--gb-red:    #9d0006;
+	--gb-green:  #79740e;
+	--gb-yellow: #b57614;
+	--gb-blue:   #076678;
+	--gb-purple: #8f3f71;
+	--gb-aqua:   #427b58;
+	--gb-orange: #af3a03;
+
+	/* Normal (slightly more saturated) variants, used for hover etc. */
+	--gb-red-dim:    #cc241d;
+	--gb-green-dim:  #98971a;
+	--gb-yellow-dim: #d79921;
+	--gb-blue-dim:   #458588;
+	--gb-purple-dim: #b16286;
+	--gb-aqua-dim:   #689d6a;
+	--gb-orange-dim: #d65d0e;
+
+	/* ---- Semantic mapping used across the theme ---- */
+	--main-background: var(--gb-bg0);
+	--main-background-transparent: #fbf1c7cc;
+	--accent-bg: var(--gb-bg0-hard);     /* sidebar, boxes, popups */
+	--accent-border: var(--gb-bg2);
+	--light-bg: var(--gb-bg1);           /* hover row */
+	--dropdown-bg: var(--gb-bg0-soft);
+	--border-elements: var(--gb-bg3);
+
+	--text-default: var(--gb-fg1);
+	--text-accent: var(--gb-fg4);
+	--text-muted: var(--gb-gray);
+
+	--highlight: var(--gb-orange);       /* active / focus / today */
+	--accent: var(--gb-blue);            /* links — matches brad.quest */
+	--red:    var(--gb-red);
+	--green:  var(--gb-green);
+	--orange: var(--gb-orange);
+	--yellow: var(--gb-yellow);
+	--blue:   var(--gb-blue);
+	--purple: var(--gb-purple);
+	--aqua:   var(--gb-aqua);
+
+	/* ---- FreshRSS base-theme overrides (frss.css variables) ---- */
+	--frss-font-color-dark: var(--gb-fg1);
+	--frss-font-color-grey-dark: var(--gb-fg3);
+	--frss-font-color-grey-light: var(--gb-fg4);
+	--frss-font-color-light: var(--gb-fg0);
+	--frss-font-color-disabled: var(--gb-gray);
+	--frss-font-color-error: var(--gb-red);
+
+	--frss-background-color: var(--main-background);
+	--frss-background-color-transparent: #fbf1c780;
+	--frss-background-color-middle: var(--gb-bg1);
+	--frss-background-color-dark: var(--gb-bg2);
+	--frss-background-color-error-transparent: #9d000640;
+
+	--frss-border-color: var(--border-elements);
+	--frss-border-color-error: var(--gb-red);
+
+	--frss-switch-accent-color: var(--gb-green);
+
+	--frss-dragdrop-color: var(--gb-yellow);
+	--frss-dragdrop-color-transparent: #b5761433;
+
+	--frss-darken-background-hover-transparent: #d5c4a18c;
+	--frss-modal-background-color-transparent: #1d20218c;
+	--frss-box-shadow-color-transparent: #00000022;
+
+	--frss-scrollbar-handle: #00000022;
+	--frss-scrollbar-handle-hover: var(--gb-bg3);
+	--frss-scrollbar-track: transparent;
+	--frss-scrollbar-track-hover: transparent;
+}
+
+/*=== GENERAL ==============================================*/
+
+html, body {
+	background: var(--main-background);
+	color: var(--text-default);
+	font-family: var(--sans-font);
+}
+
+::selection {
+	background: var(--gb-orange);
+	color: var(--gb-bg0-hard);
+}
+
+/*=== Links */
+a, .as-link, button.as-link {
+	color: var(--accent);
+	text-decoration: none;
+}
+
+a:hover, .as-link:hover, button.as-link:hover {
+	color: var(--highlight);
+	text-decoration: underline;
+}
+
+p.help {
+	color: var(--text-accent);
+	font-size: 0.9em;
+	font-style: italic;
+	padding-left: 0.25rem;
+}
+
+p.help img {
+	height: 1em;
+	vertical-align: middle;
+}
+
+kbd {
+	color: var(--orange);
+	border: 1px solid var(--border-elements);
+	background-color: var(--accent-bg);
+	border-radius: 4px;
+	padding: 1px 5px;
+	font-family: var(--mono-font);
+}
+
+code, pre {
+	font-family: var(--mono-font);
+	color: var(--gb-fg1);
+	/* Slightly sunken below page bg (bg0) so code blocks read as distinct. */
+	background-color: var(--gb-bg1);
+}
+
+legend {
+	color: var(--text-default);
+	margin: 20px 0 5px;
+	padding: 5px 0;
+	font-size: 1.4em;
+	border-bottom: 1px solid var(--border-elements);
+	width: 100%;
+}
+
+label {
+	min-height: 25px;
+	padding: 5px 0;
+	cursor: pointer;
+	color: var(--text-default);
+}
+
+/*=== Forms */
+input, select, textarea {
+	color: var(--text-default);
+	border: 1px solid var(--border-elements);
+	border-radius: 6px;
+	background-color: var(--gb-bg0-hard);
+	min-height: 25px;
+	line-height: 1;
+	padding: 4px 8px;
+}
+
+input::placeholder,
+textarea::placeholder {
+	color: var(--text-muted);
+	font-style: italic;
+}
+
+input:invalid,
+select:invalid,
+textarea:invalid {
+	border-color: var(--red);
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+	border-color: var(--accent);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+	background-color: var(--main-background);
+	border-color: var(--highlight);
+	outline: none;
+	box-shadow: 0 0 0 2px #af3a0333;
+}
+
+input:disabled, select:disabled {
+	border-color: var(--border-elements);
+	color: var(--text-accent);
+	opacity: 0.6;
+}
+
+button.as-link[disabled] {
+	color: var(--text-accent);
+	font-style: italic;
+}
+
+optgroup::before {
+	padding-top: 1rem;
+	padding-bottom: 0.5rem;
+	color: var(--accent);
+	font-style: normal;
+}
+
+/*=== Tables */
+.config-articleicons td,
+.config-articleicons th {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table tr {
+	border-bottom: 1px solid var(--border-elements);
+}
+
+table th {
+	background-color: var(--gb-bg0-hard);
+	color: var(--gb-fg0);
+}
+
+table th, table td {
+	padding: 10px 20px;
+}
+
+.form-group.form-actions {
+	margin: 2rem 0 5rem 0;
+	background-color: var(--main-background-transparent);
+}
+
+.form-group .group-name {
+	padding: 10px 0;
+}
+
+.form-group .group-controls {
+	padding: 5px 0;
+	min-height: 25px;
+}
+
+/*=== Buttons ==============================================*/
+
+.btn {
+	margin: .3rem .6rem 0.3rem 0;
+	padding: 0.25rem 0.5rem;
+	background: var(--accent-bg);
+	color: var(--accent);
+	font-size: 0.9rem;
+	border: 1px solid var(--border-elements);
+	border-radius: 5px;
+	text-decoration: none;
+	transition: .2s;
+	min-height: 25px;
+	min-width: 15px;
+	vertical-align: middle;
+	line-height: 25px;
+}
+
+.btn.active {
+	background-color: var(--main-background);
+	border: 1px solid var(--accent);
+	color: var(--highlight);
+}
+
+div:target ~ .btn {
+	background-color: var(--highlight);
+	border: 1px solid var(--highlight);
+	color: var(--gb-bg0-hard);
+}
+
+div:target ~ .btn .icon {
+	/* Button has the bright highlight bg; force icon to match the light text. */
+	filter: brightness(0) invert(1);
+}
+
+.btn:hover {
+	color: var(--highlight);
+	border: 1px solid var(--highlight);
+	background-color: var(--light-bg);
+	text-decoration: none;
+}
+
+.btn-important, #nav_menu_read_all .read_all, #actualize {
+	font-weight: bold !important;
+	background-color: var(--accent) !important;
+	color: var(--gb-bg0-hard) !important;
+	border-color: var(--accent) !important;
+}
+
+.btn-important:hover, #nav_menu_read_all .read_all:hover, #actualize:hover {
+	background-color: var(--highlight) !important;
+	border-color: var(--highlight) !important;
+	color: var(--gb-bg0-hard) !important;
+}
+
+#btn-add.btn-important .icon, #actualize .icon {
+	/* .btn-important has the faded-blue accent bg which is dark; icons need
+	   to be light/white to read on top of it. */
+	filter: brightness(0) invert(1);
+}
+
+.btn-attention {
+	color: var(--red) !important;
+	border: 1px solid var(--red) !important;
+}
+
+.btn-attention:hover {
+	background: var(--red);
+	transition: 0.2s background;
+	color: var(--gb-bg0-hard) !important;
+}
+
+.btn:hover,
+svg:hover {
+	cursor: pointer;
+}
+
+.stick input,
+.stick select,
+.stick .btn {
+	border-radius: 0;
+}
+
+.stick input:first-child,
+.stick select:first-child,
+.stick .btn:first-child {
+	border-top-left-radius: 6px;
+	border-bottom-left-radius: 6px;
+	border-right-width: 0;
+}
+
+.dropdown-menu .stick input {
+	background-color: var(--light-bg);
+	border-color: var(--accent-border);
+}
+
+.dropdown-menu .stick input:focus {
+	background-color: var(--accent-bg);
+}
+
+.dropdown-menu .stick .btn {
+	border-color: var(--accent-border);
+}
+
+.stick input:hover,
+.stick:hover input,
+.stick:hover .btn {
+	border-color: var(--accent) !important;
+}
+
+.stick .btn:hover,
+.stick input:focus,
+.stick input:focus ~ .btn {
+	border-color: var(--highlight) !important;
+}
+
+.nav_menu .stick input,
+.nav_menu .stick .btn {
+	border-radius: 6px;
+	border-right-width: 1px;
+}
+
+.nav_menu .stick #mark-read-menu .read_all.btn,
+.nav_menu .dropdown-menu .stick.search input {
+	margin-right: 0;
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+.nav_menu .stick #mark-read-menu .dropdown-toggle.btn,
+.nav_menu .dropdown-menu .stick.search .btn {
+	margin-left: 0;
+	border-left: 0;
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+}
+
+.stick .btn:last-child {
+	margin-right: 0;
+	border-top-right-radius: 6px;
+	border-bottom-right-radius: 6px;
+}
+
+.stick .btn {
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+.stick.configure-feeds .btn {
+	margin-right: 0;
+}
+
+.header .stick,
+.header .btn {
+	margin: 0;
+}
+
+/*=== Dropdowns ============================================*/
+
+.dropdown-menu {
+	margin: 5px 0 0;
+	padding: 0.5rem 0 0.25rem 0;
+	background: var(--dropdown-bg);
+	color: var(--text-default);
+	font-size: 0.85rem;
+	border: 1px solid var(--border-elements);
+	border-radius: 8px;
+	text-align: left;
+	box-shadow: 0 4px 12px var(--frss-box-shadow-color-transparent);
+}
+
+.dropdown-header,
+.dropdown-section .dropdown-section-title {
+	padding: 0.5rem 0.75rem;
+	font-weight: bold;
+	text-align: left;
+	color: var(--gb-fg0);
+}
+
+.dropdown-menu .item > a,
+.dropdown-menu .item > span,
+.dropdown-menu .item > .as-link {
+	padding: 0 22px;
+	line-height: 2.5em;
+	font-size: inherit;
+	min-width: 200px;
+	color: var(--text-default);
+}
+
+.dropdown-menu > .item > a,
+.dropdown-menu > .item > span,
+.dropdown-menu > .item > .as-link,
+.dropdown-menu > .item > ul > .item > a,
+.dropdown-menu > .item > ul > .item > span,
+.dropdown-menu > .item > ul > .item > .as-link {
+	color: var(--text-default) !important;
+}
+
+.dropdown-menu .dropdown-section .item > a,
+.dropdown-menu .dropdown-section .item > span,
+.dropdown-menu .dropdown-section .item > .as-link {
+	padding-left: 2rem;
+}
+
+.dropdown-menu .dropdown-section .item:last-child {
+	margin-bottom: 0.5rem;
+}
+
+.dropdown-menu .item > a:focus,
+.dropdown-menu .item > a:hover,
+.dropdown-menu .item > button:focus:not([disabled]),
+.dropdown-menu .item > button:hover:not([disabled]),
+.dropdown-menu .item > label:focus:not(.noHover),
+.dropdown-menu .item > label:hover:not(.noHover) {
+	background-color: var(--light-bg);
+	color: var(--highlight);
+	transition: .2s;
+}
+
+.dropdown-menu > .item[aria-checked="true"] > a {
+	color: var(--highlight) !important;
+}
+
+.dropdown-menu > .item[aria-checked="true"] > a::before {
+	font-weight: bold;
+	margin: 0 0 0 -14px;
+}
+
+.dropdown-menu .input select,
+.dropdown-menu .input input {
+	margin: 0 auto 5px;
+	padding: 2px 5px;
+}
+
+.dropdown-menu > .item:hover > a {
+	text-decoration: none;
+}
+
+.dropdown-close {
+	/* No backdrop dim — the open menu itself is enough visual indication. */
+	backdrop-filter: none;
+	background: transparent;
+}
+
+.dropdown-close a:hover {
+	background: none;
+}
+
+.dropdown-target:target ~ .dropdown-toggle::after {
+	background-color: var(--dropdown-bg);
+	border: none;
+	right: 13px;
+	bottom: -14px;
+}
+
+.dropdown-menu::after {
+	top: -5px;
+	border: none;
+}
+
+.dropdown-menu-scrollable .dropdown-close {
+	display: none;
+}
+
+.item ~ .dropdown-header,
+.dropdown-section ~ .dropdown-section,
+.item.separator {
+	border-top: 1px solid var(--accent-border);
+}
+
+/*=== Alerts ===============================================*/
+
+.alert {
+	color: var(--text-default);
+	font-size: 0.9em;
+	border: 1px solid var(--border-elements);
+	border-left-width: 4px;
+	border-radius: 6px;
+	background-color: var(--light-bg);
+	padding: 0.75rem 1rem;
+}
+
+.alert-success {
+	border-color: var(--green);
+	border-left-color: var(--green);
+}
+
+.alert-head {
+	font-size: 1.15em;
+	color: var(--gb-fg0);
+}
+
+.alert > a {
+	text-decoration: underline;
+	color: var(--accent);
+}
+
+.alert-warn {
+	border-color: var(--yellow);
+	border-left-color: var(--yellow);
+}
+
+.alert-error {
+	border-color: var(--red);
+	border-left-color: var(--red);
+}
+
+/*=== Icons ================================================*/
+/* We ship pre-colored SVGs in ./icons/ — the default gray is swapped for
+   gruvbox fg4 (#a89984) and semantic colors (starred = yellow, unread = red,
+   etc.) are mapped to their gruvbox equivalents. Because of that we must NOT
+   run a blanket CSS filter on .icon: it would re-tint those baked-in colors
+   and, e.g., flip the yellow star to blue. Hover just bumps brightness. */
+.icon {
+	transition: filter .15s, opacity .15s;
+}
+
+a:hover .icon,
+.btn:hover .icon,
+.tree-folder-title button.dropdown-toggle:hover .icon,
+.notification .close:hover .icon {
+	/* On a light background we want the icon to get DARKER on hover so it
+	   reads as "more emphasis", not lighter. brightness(<1) darkens. */
+	filter: brightness(0.65);
+}
+
+img.favicon {
+	/* On cream bg we just need a subtle tile so white/transparent logos don't
+	   disappear into the page — bg2 is a soft tan that reads as "surface". */
+	background: var(--gb-bg2);
+	border-radius: 3px;
+	padding: 1px;
+}
+
+/*=== Pagination ===========================================*/
+
+.pagination {
+	padding: 0.5rem;
+	background-color: var(--accent-bg);
+}
+
+.pagination .item a {
+	border-radius: 6px;
+	color: var(--text-default);
+}
+
+.pagination .item.active a {
+	color: var(--highlight);
+	font-weight: bold;
+}
+
+.pagination .item a:hover {
+	background-color: var(--light-bg);
+	color: var(--highlight);
+	transition: .2s;
+}
+
+/*=== Boxes (Global view) ==================================*/
+
+.box {
+	background-color: var(--accent-bg);
+	border-radius: 10px;
+	border: 1px solid var(--border-elements);
+}
+
+.box .box-content {
+	padding-bottom: 1.5rem;
+	list-style: none;
+}
+
+.box .box-title {
+	padding-top: 0.75rem;
+	padding-bottom: 0.5rem;
+	border-bottom: 1px solid var(--border-elements);
+}
+
+.box .box-title .configure {
+	padding-right: .25rem;
+}
+
+.box .box-title h2 {
+	color: var(--highlight);
+	font-size: 1rem;
+}
+
+.box .box-title .configure:not([data-cat-position=""])::after {
+	top: .5rem;
+}
+
+.box .box-content .item {
+	padding: 0;
+	font-size: 0.9rem;
+}
+
+.box.category .box-title .title {
+	font-weight: normal;
+	text-decoration: none;
+	text-align: left;
+	color: var(--gb-fg0);
+}
+
+.box.category .title:not([data-unread="0"])::after {
+	background: none;
+	border: 0;
+	position: absolute;
+	top: 5px; right: 10px;
+	font-weight: bold;
+	box-shadow: none;
+	text-shadow: none;
+	color: var(--highlight);
+}
+
+/*=== Draggable ============================================*/
+.drag-hover {
+	margin: 0 0 5px;
+	border: 2px dashed var(--yellow) !important;
+}
+
+[draggable=true] {
+	cursor: grab;
+}
+
+.drag-drop-marker {
+	border: 2px dashed var(--highlight);
+}
+
+/*=== Tree (sidebar feeds) =================================*/
+
+.tree {
+	margin: 10px 0;
+}
+
+.tree-folder-title .title {
+	background: inherit;
+	color: var(--text-default);
+}
+
+.tree-folder.category {
+	border-bottom: 1px solid var(--main-background);
+}
+
+.tree-folder.category.active .tree-folder-title,
+.tree-folder.category .tree-folder-title:hover,
+.tree-folder.category:hover .tree-folder-title {
+	background: var(--light-bg);
+}
+
+.tree-folder .tree-folder-title:hover a,
+.tree-folder.category.active .tree-folder-title:hover a,
+.tree-folder .tree-folder-items .item.feed:hover a {
+	color: var(--highlight);
+}
+
+.tree-folder.category.active .tree-folder-title a {
+	color: var(--highlight);
+	font-weight: bold;
+}
+
+.tree-folder-items > .item {
+	color: var(--text-default);
+	font-size: 0.8rem;
+}
+
+.tree-folder-items > .item > a {
+	text-decoration: none;
+}
+
+.tree-folder-title {
+	position: relative;
+	padding: 0.25rem 0.75rem;
+	font-size: 1rem;
+}
+
+.tree-folder-title .title:hover {
+	text-decoration: none;
+}
+
+.tree-folder.active .tree-folder-title {
+	font-weight: bold;
+}
+
+/*=== STRUCTURE ============================================*/
+
+/*=== Header */
+.header {
+	background-color: var(--accent-bg);
+	border-bottom: 1px solid var(--border-elements);
+}
+
+.header > .item {
+	vertical-align: middle;
+	text-align: center;
+}
+
+.header > .item.title h1 {
+	margin: 0.5em 0;
+}
+
+.header > .item.title h1 a {
+	text-decoration: none;
+	color: var(--gb-fg0);
+}
+
+.header > .item.title h1 a:hover {
+	color: var(--highlight);
+}
+
+.header > .item.search input {
+	width: 350px;
+}
+
+/* Tint the FreshRSS logo to fit the palette. On light bg we want the logo
+   DARKER than its natural color, not lighter. */
+.header > .item.title .logo {
+	filter: grayscale(100%) brightness(0.4) sepia(35%) hue-rotate(-15deg);
+}
+
+.header > .item.title a:hover .logo {
+	filter: grayscale(60%) brightness(0.55) sepia(60%) hue-rotate(-15deg);
+}
+
+/*=== Aside (sidebar) */
+.aside {
+	background-color: var(--accent-bg);
+	border-top-right-radius: 12px;
+	border-right: 1px solid var(--border-elements);
+}
+
+.aside.aside_feed {
+	padding: 10px 0;
+	text-align: center;
+}
+
+.aside.nav-list .nav-section .item.active a,
+.aside.nav-list .nav-section .item.active .as-link {
+	color: var(--highlight);
+	font-weight: bold;
+	background-color: var(--light-bg);
+}
+
+.aside.nav-list .nav-section .item a:hover,
+.aside.nav-list .nav-section .item .as-link:hover {
+	background-color: var(--light-bg);
+	color: var(--highlight);
+	transition: .2s;
+}
+
+.aside.aside_feed .tree {
+	margin: 10px 0 50px;
+}
+
+.aside_feed .category .title:not([data-unread="0"]) {
+	width: calc(100% - 35px - 20px);
+}
+
+.aside_feed .tree-folder-items.active {
+	padding-bottom: 1rem;
+	background-color: var(--main-background);
+}
+
+.aside.aside_feed .nav-form input,
+.aside.aside_feed .nav-form select {
+	width: 140px;
+}
+
+.aside.aside_feed .nav-form .dropdown .dropdown-menu {
+	right: -20px;
+}
+
+.aside.aside_feed .nav-form .dropdown .dropdown-menu::after {
+	right: 33px;
+}
+
+.aside_feed .tree-folder-title button.dropdown-toggle {
+	margin: -0.5rem 0 -0.5rem -0.75rem;
+	padding: 0.5rem 0 0.5rem 0.75rem;
+}
+
+.aside_feed .tree-folder-items .item .dropdown-target:target ~ .dropdown-toggle > .icon,
+.aside_feed .tree-folder-items .item:hover .dropdown-toggle > .icon,
+.aside_feed .tree-folder-items .item.active .dropdown-toggle > .icon {
+	border-radius: 3px;
+}
+
+.aside .toggle_aside,
+.dropdown-menu .toggle_aside,
+#slider .toggle_aside,
+.dropdown-header-close a {
+	background: var(--accent-bg);
+	border: 1px solid var(--accent-border);
+	box-sizing: border-box;
+	transition: 0.2s;
+}
+
+.aside .toggle_aside:hover,
+#slider .toggle_aside:hover,
+.dropdown-menu .toggle_aside:hover {
+	background-color: var(--light-bg) !important;
+	border-color: var(--highlight) !important;
+}
+
+.item.feed.error > .item-title {
+	color: var(--red);
+}
+
+.item.feed.active {
+	background-color: var(--light-bg);
+	border-left: 3px solid var(--highlight);
+}
+
+.item.feed.active a {
+	color: var(--highlight);
+}
+
+.item.feed.active .item-title {
+	font-weight: bold;
+}
+
+li.item.active {
+	background-color: var(--light-bg);
+}
+
+.item.feed:hover {
+	background-color: var(--light-bg);
+	transition: .3s;
+}
+
+.feed .item-title:not([data-unread="0"]) {
+	font-weight: normal;
+}
+
+/* Unread counters in sidebar */
+.aside .category .title:not([data-unread="0"])::after,
+.aside .feed .item-title:not([data-unread="0"])::after {
+	margin: calc(var(--frss-padding-top-bottom)) 0 0 0;
+	text-align: right;
+	right: 0.25rem;
+	color: var(--highlight);
+	font-weight: bold;
+}
+
+.aside .feed.active .item-title:not([data-unread="0"])::after {
+	color: var(--gb-bg0-hard);
+	border: none;
+	background-color: var(--highlight);
+	border-radius: 4px;
+	padding: 0 4px;
+}
+
+.aside .feed.active:hover .item-title:not([data-unread="0"])::after {
+	background-color: var(--gb-fg0);
+}
+
+.aside_feed .tree-folder-title > .title:not([data-unread="0"])::after {
+	margin: 10px 0;
+	padding: 0 0.5rem;
+	font-size: 0.9rem;
+	color: var(--highlight);
+	font-weight: bold;
+}
+
+.aside_feed .tree-folder-items .dropdown-menu::after {
+	left: 2px;
+}
+
+/*=== New article notification */
+#new-article {
+	font-size: 0.9em;
+	text-align: center;
+}
+
+#new-article > a {
+	margin: 1rem auto;
+	width: 90%;
+	color: var(--purple);
+	border: 2px solid var(--purple);
+	border-radius: 6px;
+	font-weight: bold;
+	transition: 0.2s background-color, .2s color;
+	background-color: var(--accent-bg);
+}
+
+#new-article > a:hover {
+	background-color: var(--purple);
+	color: var(--gb-bg0-hard);
+	text-decoration: none;
+}
+
+/*=== Transition (day/date separators) */
+.transition {
+	padding: 0 10px;
+	font-weight: bold;
+	line-height: 3em;
+	color: var(--text-accent);
+	border-bottom: 1px solid var(--border-elements);
+}
+
+.transition .name {
+	padding: 0 10px 0 0;
+	font-size: 1.8em;
+	opacity: 0.4;
+	font-style: italic;
+	text-align: right;
+	color: var(--gb-fg3);
+}
+
+/*=== Feed article list ====================================*/
+
+.flux_header {
+	position: relative;
+	font-size: 0.8rem;
+	cursor: pointer;
+	border-bottom: 1px solid var(--gb-bg1);
+}
+
+.flux_header .title {
+	font-size: 0.8rem;
+	color: var(--text-default);
+}
+
+.flux .website .favicon {
+	padding: 0.25rem;
+}
+
+.flux .content .tags .icon {
+	padding: 0.25rem;
+}
+
+.flux .bottom {
+	font-size: 0.8rem;
+	text-align: center;
+	color: var(--text-accent);
+}
+
+.flux_header:hover {
+	background-color: var(--light-bg);
+	transition: .3s;
+}
+
+.flux.current {
+	background: var(--light-bg);
+	border-left: 3px solid var(--highlight);
+}
+
+.flux.current > .flux_header {
+	background: linear-gradient(to right, transparent 0, transparent 1px, var(--light-bg) 1px);
+	margin-left: -3px;
+}
+
+.flux:not(.current):hover .item .title {
+	background: var(--light-bg);
+	transition: .3s;
+}
+
+.flux .flux_header .item .title {
+	color: var(--text-default);
+}
+
+/* Unread items get brighter text so they stand out */
+.flux.not_read .flux_header .item .title {
+	color: var(--gb-fg0);
+	font-weight: bold;
+}
+
+.flux.favorite .flux_header .item .title::before {
+	color: var(--yellow);
+}
+
+.flux .flux_header .item .title .summary {
+	color: var(--text-accent);
+	font-size: 0.8rem;
+	font-style: italic;
+	opacity: 0.8;
+}
+
+.flux .flux_header .item .title .author {
+	color: var(--gb-blue);
+	opacity: 0.9;
+}
+
+/*=== Article content (expanded view) */
+.flux_content {
+	color: var(--text-default);
+}
+
+.flux_content .content header h1.title {
+	margin: 1.5rem 0;
+	color: var(--gb-fg0);
+}
+
+.flux_content .content header h1.title a {
+	color: var(--highlight);
+}
+
+.flux_content .content header h1.title a:hover {
+	color: var(--gb-fg0);
+}
+
+.content {
+	color: var(--text-default);
+	line-height: 1.6;
+}
+
+.content h1, .content h2, .content h3, .content h4 {
+	color: var(--gb-fg0);
+}
+
+.content h2 { color: var(--yellow); }
+.content h3 { color: var(--aqua); }
+.content h4 { color: var(--blue); }
+
+.content a {
+	color: var(--accent);
+	text-decoration: underline;
+	text-decoration-color: var(--gb-aqua-dim);
+}
+
+.content a:hover {
+	color: var(--highlight);
+	text-decoration-color: var(--highlight);
+}
+
+.content > footer .subtitle {
+	border-color: var(--border-elements);
+	color: var(--text-accent);
+}
+
+.content > header .dropdown-menu .dropdown-header,
+.content > footer .dropdown-menu .dropdown-header {
+	color: var(--text-default);
+}
+
+.content hr {
+	margin: 30px 10px;
+	height: 1px;
+	border: none;
+	background-color: var(--border-elements);
+}
+
+.content pre {
+	border: 1px solid var(--border-elements);
+	border-radius: 6px;
+	padding: 0.75rem 1rem;
+	background-color: var(--gb-bg1);
+	overflow-x: auto;
+}
+
+.content pre code {
+	border: none;
+	background: transparent;
+}
+
+.content code {
+	background-color: var(--gb-bg1);
+	color: var(--gb-orange);
+	padding: 1px 5px;
+	border-radius: 3px;
+}
+
+.content blockquote {
+	margin: 0;
+	padding: 5px 20px;
+	display: block;
+	border-left: 3px solid var(--gb-aqua);
+	background-color: var(--gb-bg0-soft);
+	color: var(--text-accent);
+	font-style: italic;
+}
+
+.content blockquote p {
+	margin: 0;
+}
+
+.content img {
+	border-radius: 4px;
+	max-width: 100%;
+}
+
+.content table {
+	border: 1px solid var(--border-elements);
+}
+
+#load_more.loading {
+	background-color: var(--accent);
+	color: var(--gb-bg0-hard);
+}
+
+#load_more.loading:hover {
+	background-color: var(--highlight);
+}
+
+/*=== Notifications ========================================*/
+
+.notification {
+	background: var(--dropdown-bg);
+	color: var(--text-default);
+	font-size: 0.9rem;
+	border-radius: 6px;
+	border: 1px solid var(--border-elements);
+	z-index: 9999;
+	font-weight: bold;
+	box-shadow: 0 4px 20px var(--frss-box-shadow-color-transparent);
+}
+
+.notification.good {
+	border-left: 4px solid var(--green);
+	background-color: var(--dropdown-bg);
+	color: var(--gb-fg0);
+}
+
+.notification.bad {
+	background-color: var(--red);
+	color: var(--gb-bg0-hard);
+	border-color: var(--red);
+}
+
+.notification.bad .icon {
+	/* Red notification bg is dark even in light mode; force icons to white
+	   so they stay legible. brightness(0)+invert(1) = pure white regardless
+	   of the icon's baked-in fill color. */
+	filter: brightness(0) invert(1);
+}
+
+.notification .close {
+	padding: 1.25rem;
+	line-height: 1;
+}
+
+.notification .close:hover {
+	background-color: var(--border-elements);
+}
+
+.notification .close:hover .icon {
+	filter: brightness(0.6);
+}
+
+/*=== Popup / Modal ========================================*/
+
+#popup-content {
+	background-color: var(--accent-bg);
+	color: var(--text-default);
+	border: 1px solid var(--border-elements);
+	border-radius: 8px;
+}
+
+#popup-txt {
+	display: none;
+	height: 100%;
+}
+
+/*=== Article nav (bigMarkAsRead etc.) =====================*/
+
+#nav_entries {
+	background: var(--accent-bg);
+	border-top: 1px solid var(--border-elements);
+}
+
+#nav_entries .item a {
+	color: var(--text-default);
+}
+
+#nav_entries .item a:hover {
+	background-color: var(--light-bg);
+	color: var(--highlight);
+}
+
+#bigMarkAsRead.big {
+	text-decoration: none;
+}
+
+#bigMarkAsRead:hover {
+	background-color: var(--accent-bg);
+	transition: .3s;
+}
+
+#bigMarkAsRead:hover .bigTick {
+	color: var(--highlight);
+}
+
+.bigTick {
+	color: var(--accent);
+	font-size: 4em;
+}
+
+/*=== Stats ================================================*/
+
+.stat > table td,
+.stat > table th {
+	text-align: center;
+}
+
+.stat {
+	margin: 10px 0 20px;
+}
+
+/*=== Slider ===============================================*/
+
+#slider {
+	background: var(--accent-bg);
+}
+
+/*=== Misc =================================================*/
+
+.category .title.error::before {
+	color: var(--red);
+}
+
+.nav_menu {
+	padding: 5px 0;
+	text-align: center;
+	background-color: var(--accent-bg);
+	border-bottom: 1px solid var(--border-elements);
+}
+
+.nav_menu .btn {
+	margin: .125rem;
+}
+
+.nav_menu .group {
+	margin-right: 1rem;
+	margin-left: .125rem;
+}
+
+/*=== Theme preview (in settings) */
+.theme-preview-list,
+.theme-preview-list .properties {
+	border-color: var(--border-elements);
+	background-color: var(--accent-bg);
+}
+
+.theme-preview-list:hover,
+.theme-preview-list:hover .properties {
+	border-color: var(--highlight);
+}
+
+.theme-preview-list .nav label {
+	color: var(--accent);
+}
+
+.theme-preview-list .nav label:hover {
+	color: var(--highlight);
+}
+
+/*=== Reader view =========================================*/
+
+#stream.reader .flux {
+	background-color: var(--main-background);
+	border: none;
+}
+
+#stream.reader .flux .flux_content {
+	background-color: var(--accent-bg);
+	border: 1px solid var(--border-elements);
+	border-radius: 12px;
+	color: var(--text-default);
+}
+
+#stream.reader .flux .flux_content .content {
+	color: var(--text-default);
+}
+
+/*=== Global view panel */
+#panel {
+	background-color: var(--main-background);
+}
+
+/*=== Preview controls */
+.preview_controls {
+	background-color: var(--light-bg);
+	border-color: var(--border-elements);
+	color: var(--text-default);
+}
+
+.preview_controls label {
+	display: inline;
+}
+
+.preview_controls label input[type="radio"] {
+	margin-top: -4px;
+}
+
+.preview_controls label + label {
+	margin-left: 1rem;
+}
+
+.preview_background {
+	background-color: transparent;
+}
+
+/*=== PRINT ================================================*/
+
+@media print {
+	.header, .aside,
+	.nav_menu, .transition,
+	.flux_header,
+	.flux_content .bottom,
+	.pagination,
+	#nav_entries {
+		display: none;
+	}
+
+	html, body {
+		background: #fff;
+		color: #000;
+		font-family: Serif;
+	}
+
+	#global,
+	.flux_content {
+		display: block !important;
+	}
+
+	.flux_content .content {
+		width: 100% !important;
+	}
+
+	.content a {
+		color: #000;
+		text-decoration: underline;
+	}
+}
+
+/*=== MOBILE ===============================================*/
+
+@media (max-width: 840px) {
+	.aside:target + .close-aside,
+	.configure .dropdown-target:target ~ .dropdown-close {
+		/* Mobile slide-in menu: keep a tap-to-close click area, no dim. */
+		backdrop-filter: none;
+		background: transparent;
+	}
+
+	.aside {
+		left: 0;
+		transition: width 200ms linear;
+	}
+
+	.aside.aside_feed {
+		padding: 0;
+	}
+
+	.nav.aside {
+		max-width: 300px;
+		border-radius: 0;
+	}
+
+	.configure .dropdown .dropdown-menu {
+		max-width: 300px;
+	}
+
+	.flux .website .favicon {
+		position: relative;
+	}
+
+	#overlay {
+		background-color: var(--accent-bg);
+	}
+
+	#slider.active {
+		background-color: var(--main-background);
+	}
+
+	#close-slider img {
+		display: initial;
+	}
+
+	#close-slider.active {
+		background: var(--accent-bg);
+		display: block;
+		width: 100%;
+		height: 50px;
+		z-index: 10;
+		text-align: center;
+		line-height: 50px;
+		border-bottom: 1px solid var(--border-elements);
+	}
+
+	.stat.half {
+		grid-column: 1 / span 2;
+	}
+
+	.nav_menu .btn {
+		margin-bottom: .5rem;
+	}
+
+	.nav_menu .search input {
+		max-width: 97%;
+		width: 90px;
+	}
+
+	.nav_menu .search input:focus {
+		width: 400px;
+	}
+
+	.dropdown .dropdown-menu .item .stick.search {
+		width: 100%;
+	}
+
+	.post {
+		padding: 1rem;
+	}
+
+	.transition .name {
+		font-size: 1.1rem;
+	}
+
+	.pagination {
+		margin: 0 0 3.5em;
+	}
+
+	.notification {
+		top: 1%;
+		left: 2%;
+		right: 2%;
+	}
+
+	.notification .close {
+		display: block;
+		left: 0;
+	}
+
+	.notification .close:hover {
+		opacity: 0.5;
+	}
+
+	.notification .close .icon {
+		display: none;
+	}
+
+	.alert {
+		width: 85%;
+	}
+
+	.dropdown-menu {
+		margin: 0;
+	}
+
+	.dropdown .dropdown-menu {
+		border-radius: 6px;
+	}
+
+	#overlay .close {
+		background: var(--accent-bg);
+		border: 1px solid var(--accent-border);
+		box-sizing: border-box;
+		transition: 0.2s;
+	}
+
+	#overlay .close:hover {
+		background-color: var(--light-bg) !important;
+		border-color: var(--highlight) !important;
+	}
+
+	.header .configure .dropdown .dropdown-menu {
+		border-radius: 0;
+	}
+
+	.form-group .group-name {
+		font-weight: bold;
+		padding: 0 0 0.25rem 0;
+	}
+
+	.form-group .group-name::after {
+		content: ':';
+	}
+
+	.form-group {
+		margin-top: 2rem;
+		margin-bottom: 2rem;
+	}
+}
+
+/*=== Scrollbar (webkit) ==================================*/
+
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+
+::-webkit-scrollbar-track {
+	background: var(--main-background);
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--gb-bg2);
+	border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--gb-bg3);
+}

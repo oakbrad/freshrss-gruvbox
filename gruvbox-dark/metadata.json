@@ -1,0 +1,8 @@
+{
+	"name": "Gruvbox Dark",
+	"author": "Brad Wenner",
+	"description": "A retro-groove dark theme using morhetz's Gruvbox palette. Pastel colors that are easy on the eyes, inspired by the Gruvbox VS Code and Nord FreshRSS themes.",
+	"version": 0.1,
+	"files": ["_frss.css", "gruvbox.css"],
+	"theme-color": "#282828"
+}

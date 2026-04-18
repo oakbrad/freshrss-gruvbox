@@ -1,0 +1,8 @@
+{
+	"name": "Gruvbox Light",
+	"author": "Brad Wenner",
+	"description": "Gruvbox light palette by morhetz — warm cream background, olive-yellow primary and faded-blue links. Same structure as Gruvbox Dark, inspired by brad.quest's light mode.",
+	"version": 0.1,
+	"files": ["_frss.css", "gruvbox.css"],
+	"theme-color": "#fbf1c7"
+}
